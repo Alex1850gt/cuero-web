@@ -1,127 +1,230 @@
 import Header from "./components/Header";
 import ProductCard from "./components/ProductCard";
 
-const products = [
+const leadProducts = [
   {
-    name: "Bolso Cuero A01",
-    price: "Q1,250",
-    category: "Bolsos",
+    name: "Toiser Saddle bag",
+    price: "$1,250",
     images: [
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
-    name: "Tote Clásico B02",
-    price: "Q1,480",
-    category: "Bolsos",
+    name: "Herme V pocket bag",
+    price: "$990",
     images: [
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
-    name: "Cartera Minimal C03",
-    price: "Q690",
-    category: "Carteras",
+    name: "Lindy Mini bag",
+    price: "$1,120",
     images: [
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
-    name: "Mochila Premium D04",
-    price: "Q1,950",
-    category: "Mochilas",
+    name: "Arcon bag",
+    price: "$1,480",
     images: [
-      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
-    name: "Porta documentos E05",
-    price: "Q980",
-    category: "Accesorios",
+    name: "Lindy 24 bag",
+    price: "$2,520",
     images: [
-      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1200&q=80",
+    ],
+  },
+];
+
+const moreProducts = [
+  {
+    name: "Garden 16 Voyage bag",
+    price: "$1,380",
+    images: [
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1200&q=80",
     ],
   },
   {
-    name: "Bandolera F06",
-    price: "Q1,390",
-    category: "Bolsos",
+    name: "Bolide 1923 Voyage bag",
+    price: "$1,760",
     images: [
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1200&q=80",
+    ],
+  },
+  {
+    name: "Herbag Zip 31 bag",
+    price: "$1,510",
+    images: [
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1200&q=80",
+    ],
+  },
+  {
+    name: "Mini canvas voyage bag",
+    price: "$1,285",
+    images: [
+      "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+    ],
+  },
+  {
+    name: "Mini Evelyne bag",
+    price: "$1,115",
+    images: [
+      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+    ],
+  },
+  {
+    name: "Lindy 18 Mini bag",
+    price: "$1,390",
+    images: [
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1614179689702-355944cd0918?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80",
     ],
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-[#f7f4ee] text-neutral-900">
       <Header />
 
-      <section className="mx-auto max-w-[1480px] px-8 py-20 lg:px-12 lg:py-24">
-        <div className="max-w-4xl">
-          <p className="text-[13px] uppercase tracking-[0.28em] text-neutral-500">
-            Base inicial
-          </p>
-
-          <h1 className="mt-5 text-5xl font-semibold tracking-tight text-neutral-900 lg:text-[64px] lg:leading-[0.98]">
-            Referencia tienda cuero 01
-          </h1>
-
-          <p className="mt-8 max-w-3xl text-lg leading-8 text-neutral-600 lg:text-[20px]">
-            Esta será la base de la tienda administrable que vamos a construir
-            juntos, sección por sección.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1480px] px-8 pb-24 lg:px-12">
-        <div className="flex items-end justify-between gap-6 border-b border-neutral-200 pb-8">
+      <section className="mx-auto max-w-[1600px] px-6 py-6 md:py-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-[36px] font-semibold tracking-tight text-neutral-900">
-              Catálogo
-            </h2>
-            <p className="mt-3 text-[15px] text-neutral-500">
-              {products.length} productos
+            <p className="text-[10px] uppercase tracking-[0.22em] text-neutral-500">
+              Leather goods
             </p>
+            <h1 className="mt-2 text-[22px] font-normal tracking-[0.01em] text-neutral-900 md:text-[28px]">
+              Women&apos;s bags and clutches
+            </h1>
           </div>
 
-          <button className="rounded-full border border-neutral-300 px-6 py-3 text-sm text-neutral-800 transition hover:bg-neutral-100">
+          <button className="text-[10px] uppercase tracking-[0.22em] text-neutral-600 transition hover:text-black">
             Filter
           </button>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
-          {products.map((product) => (
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 xl:grid-cols-12">
+          <div className="xl:col-span-4">
+            <ProductCard
+              name={leadProducts[0].name}
+              price={leadProducts[0].price}
+              images={leadProducts[0].images}
+              aspectRatio="1 / 1"
+            />
+          </div>
+
+          <div className="xl:col-span-4">
+            <ProductCard
+              name={leadProducts[1].name}
+              price={leadProducts[1].price}
+              images={leadProducts[1].images}
+              aspectRatio="1 / 1"
+            />
+          </div>
+
+          <div className="xl:col-span-4">
+            <ProductCard
+              name={leadProducts[2].name}
+              price={leadProducts[2].price}
+              images={leadProducts[2].images}
+              aspectRatio="1 / 1"
+            />
+          </div>
+
+          <div className="xl:col-span-5">
+            <ProductCard
+              name={leadProducts[3].name}
+              price={leadProducts[3].price}
+              images={leadProducts[3].images}
+              aspectRatio="4 / 5"
+            />
+          </div>
+
+          <div className="xl:col-span-7">
+            <ProductCard
+              name={leadProducts[4].name}
+              price={leadProducts[4].price}
+              images={leadProducts[4].images}
+              aspectRatio="4 / 5"
+            />
+          </div>
+        </div>
+
+        <div className="my-16 grid grid-cols-1 gap-6 md:my-20 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="bg-[#ece7df]">
+            <img
+              src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1800&q=80"
+              alt="Editorial block"
+              className="h-full w-full object-cover"
+              style={{ aspectRatio: "16 / 8" }}
+            />
+          </div>
+
+          <div className="flex items-end justify-center bg-[#efe9df] px-8 py-10 text-center lg:text-left">
+            <div className="max-w-sm">
+              <p className="text-[20px] italic text-neutral-900">Rodeo style</p>
+              <p className="mt-4 text-[12px] leading-6 text-neutral-600">
+                Una pausa editorial dentro del flujo de categoría. Aquí luego
+                podremos colocar storytelling, campaña o colección destacada.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
+          {moreProducts.map((product) => (
             <ProductCard
               key={product.name}
               name={product.name}
               price={product.price}
-              category={product.category}
               images={product.images}
+              aspectRatio="1 / 1"
             />
           ))}
         </div>

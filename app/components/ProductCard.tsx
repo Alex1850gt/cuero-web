@@ -5,15 +5,15 @@ import { useState } from "react";
 type ProductCardProps = {
   name: string;
   price: string;
-  category: string;
   images: string[];
+  aspectRatio?: string;
 };
 
 export default function ProductCard({
   name,
   price,
-  category,
   images,
+  aspectRatio = "4 / 5",
 }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -53,15 +53,18 @@ export default function ProductCard({
 
   return (
     <article
-      className="group cursor-pointer"
+      className="group"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[32px] bg-neutral-100">
+      <div
+        className="relative w-full overflow-hidden bg-[#ece7df]"
+        style={{ aspectRatio }}
+      >
         <img
           src={images[currentIndex]}
           alt={name}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.01]"
+          className="h-full w-full object-cover transition duration-500"
         />
 
         {isHovered && images.length > 1 && (
@@ -69,7 +72,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={goToPrev}
-              className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/88 text-[22px] text-neutral-900 shadow-sm transition hover:bg-white"
+              className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[18px] text-neutral-900 transition hover:bg-white"
               aria-label="Imagen anterior"
             >
               ‹
@@ -78,7 +81,7 @@ export default function ProductCard({
             <button
               type="button"
               onClick={goToNext}
-              className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/88 text-[22px] text-neutral-900 shadow-sm transition hover:bg-white"
+              className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[18px] text-neutral-900 transition hover:bg-white"
               aria-label="Imagen siguiente"
             >
               ›
@@ -87,16 +90,11 @@ export default function ProductCard({
         )}
       </div>
 
-      <div className="mt-5">
-        <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-400">
-          {category}
-        </p>
-
-        <h3 className="mt-2 text-[17px] font-medium leading-tight text-neutral-900 transition group-hover:opacity-70">
+      <div className="pt-2">
+        <h3 className="text-[11px] font-normal tracking-[0.01em] text-neutral-900">
           {name}
         </h3>
-
-        <p className="mt-2 text-[15px] text-neutral-700">{price}</p>
+        <p className="mt-1 text-[11px] text-neutral-600">{price}</p>
       </div>
     </article>
   );
