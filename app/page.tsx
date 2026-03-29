@@ -1,92 +1,66 @@
 import Link from "next/link";
 import Header from "./components/Header";
 import ProductCard from "./components/ProductCard";
+import { supabasePublic } from "../lib/supabase/public";
 
-type CatalogItem = {
+type DbProduct = {
+  id: string;
   name: string;
-  price: string;
-  images: string[];
-  fit?: "contain" | "cover";
-  paddingClass?: string;
-  backgroundClass?: string;
+  slug: string;
+  price: number | null;
+  currency: string | null;
 };
 
-const products: CatalogItem[] = [
-  {
-    name: "Lindy 26 bag",
-    price: "$5,290",
-    images: [
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "contain",
-    paddingClass: "p-4 sm:p-5 md:p-8 lg:p-10",
-  },
-  {
-    name: "Picotin 18 bag",
-    price: "$4,980",
-    images: [
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "cover",
-    paddingClass: "p-0",
-  },
-  {
-    name: "Mini Sac bag",
-    price: "$3,950",
-    images: [
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "contain",
-    paddingClass: "p-4 sm:p-5 md:p-8 lg:p-10",
-  },
-  {
-    name: "Evelyne 29 bag",
-    price: "$4,210",
-    images: [
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "cover",
-    paddingClass: "p-0",
-  },
-  {
-    name: "Kelly 28 bag",
-    price: "$8,490",
-    images: [
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "contain",
-    paddingClass: "p-4 sm:p-5 md:p-8 lg:p-10",
-  },
-  {
-    name: "Garden Party bag",
-    price: "$4,980",
-    images: [
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
-      "https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=1600&q=80",
-    ],
-    fit: "cover",
-    paddingClass: "p-0",
-  },
+const ITEMS_PER_PAGE = 4;
+
+const fallbackImagesBySlug: Record<string, string[]> = {
+  "lindy-26-bag": [
+    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
+  ],
+  "picotin-18-bag": [
+    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
+  ],
+};
+
+const genericFallbackImages = [
+  "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=1600&q=80",
 ];
 
-const ITEMS_PER_PAGE = 4;
+function getImagesForProduct(slug: string) {
+  return fallbackImagesBySlug[slug] ?? genericFallbackImages;
+}
+
+function getFitForProduct(slug: string): "contain" | "cover" {
+  const coverSlugs = ["picotin-18-bag"];
+  return coverSlugs.includes(slug) ? "cover" : "contain";
+}
+
+function getPaddingClassForProduct(slug: string) {
+  const coverSlugs = ["picotin-18-bag"];
+  return coverSlugs.includes(slug) ? "p-0" : "p-4 sm:p-5 md:p-8 lg:p-10";
+}
+
+function formatPrice(price: number | null, currency: string | null) {
+  if (price === null) return "Precio pendiente";
+
+  const code = currency || "USD";
+
+  try {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: code,
+      maximumFractionDigits: 0,
+    }).format(price);
+  } catch {
+    return `${code} ${price}`;
+  }
+}
 
 function Footer() {
   return (
@@ -146,16 +120,16 @@ function Footer() {
   );
 }
 
-function renderCard(product: CatalogItem) {
+function renderCard(product: DbProduct) {
   return (
     <ProductCard
       name={product.name}
-      price={product.price}
-      images={product.images}
+      price={formatPrice(product.price, product.currency)}
+      images={getImagesForProduct(product.slug)}
       aspectRatio="1 / 1"
-      fit={product.fit ?? "contain"}
-      paddingClass={product.paddingClass ?? "p-4 sm:p-5 md:p-8"}
-      backgroundClass={product.backgroundClass ?? "bg-[#ece7df]"}
+      fit={getFitForProduct(product.slug)}
+      paddingClass={getPaddingClassForProduct(product.slug)}
+      backgroundClass="bg-[#ece7df]"
     />
   );
 }
@@ -171,17 +145,39 @@ export default async function Home({
 }) {
   const params = await searchParams;
   const rawPage = Array.isArray(params.page) ? params.page[0] : params.page;
-  const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE);
+
+  const countResult = await supabasePublic
+    .from("products")
+    .select("id", { count: "exact" })
+    .eq("is_active", true)
+    .limit(1);
+
+  if (countResult.error) {
+    throw new Error(countResult.error.message);
+  }
+
+  const totalProducts = countResult.count ?? 0;
+  const totalPages = Math.max(1, Math.ceil(totalProducts / ITEMS_PER_PAGE));
 
   let currentPage = Number(rawPage ?? "1");
   if (!Number.isFinite(currentPage) || currentPage < 1) currentPage = 1;
   if (currentPage > totalPages) currentPage = totalPages;
 
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedProducts = products.slice(
-    startIndex,
-    startIndex + ITEMS_PER_PAGE
-  );
+  const from = (currentPage - 1) * ITEMS_PER_PAGE;
+  const to = from + ITEMS_PER_PAGE - 1;
+
+  const productsResult = await supabasePublic
+    .from("products")
+    .select("id, name, slug, price, currency")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .range(from, to);
+
+  if (productsResult.error) {
+    throw new Error(productsResult.error.message);
+  }
+
+  const paginatedProducts = (productsResult.data ?? []) as DbProduct[];
 
   return (
     <main className="min-h-screen bg-[#f7f4ee] text-neutral-900">
@@ -197,7 +193,7 @@ export default async function Home({
             <h1 className="mt-2 max-w-[11ch] text-[28px] font-normal leading-[1.05] tracking-[0.005em] text-neutral-900 sm:max-w-none sm:text-[30px] md:text-[24px]">
               Women&apos;s bags and clutches
               <span className="ml-2 text-[18px] text-neutral-600 md:text-[14px]">
-                ({products.length})
+                ({totalProducts})
               </span>
             </h1>
           </div>
@@ -209,7 +205,7 @@ export default async function Home({
 
         <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-7 md:grid-cols-2 xl:grid-cols-3">
           {paginatedProducts.map((product) => (
-            <div key={product.name}>{renderCard(product)}</div>
+            <div key={product.id}>{renderCard(product)}</div>
           ))}
         </div>
 
